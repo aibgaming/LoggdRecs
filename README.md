@@ -13,6 +13,10 @@ npm test
 
 There is no build step. The app is plain HTML and JavaScript. Your ratings stay in your browser.
 
+## Put it online
+
+`wrangler.jsonc` serves `app/` as a static site on Cloudflare Workers. Connect the repository in Cloudflare under Workers & Pages, with `loggdrecs` as the Worker name, no build command and `npx wrangler deploy` as the deploy command.
+
 ## Bring in your ratings
 
 | Service | File |
