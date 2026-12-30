@@ -155,6 +155,7 @@ document.addEventListener("change",e=>{const t=e.target,d=t.dataset;
   else if(t.id==="filter"){rateMax=40;drawRates()}
   else if(t.id==="file"&&t.files[0]){importAll([...t.files]);t.value=""}});
 const countText=()=>{const a=ratings(),o=a.filter(r=>r.source!=="sample").length;return set.hideSample?`${o} of your own`:`${a.length-o} samples, ${o} of your own`};
+$("anilist").addEventListener("submit",e=>{e.preventDefault();importAniList()});
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.lane){lane=d.lane;shown=6;drawPicks();$("lane-"+lane).focus({preventScroll:true});const y=$("laneTitle").getBoundingClientRect();if(y.top>innerHeight-120)$("laneTitle").scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
   else if(d.hide){begin();prevRank=null;set.hidden.push(d.hide);drawPicks();finish(`${(ix.byId.get(d.hide)||find(d.hide)).title} hidden`,["settings"])}
@@ -181,23 +182,36 @@ async function importAll(files){
     if(other.length){const{importFiles}=await import("./importer.js");const o=await importFiles(other,{pageStatus:$("pageStatus").value});own.push(...o.data.items);notes=o.warnings}
     addRatings(own,notes);
   }catch(e){$("msg").textContent=e.message}}
+async function importAniList(){
+  const m=$("msg"),b=$("anilistGo");if(b.disabled)return;b.disabled=true;m.textContent="Asking AniList…";
+  try{const{profileName,loadAniList}=await import("./anilist.js");const name=profileName($("anilistName").value);
+    if(!name)throw Error("Type your AniList name, or paste the address of your profile.");
+    const{items,name:who}=await loadAniList(name,{onWait:s=>m.textContent=`AniList is busy. Trying again in ${s} seconds…`});
+    if(!items.length)throw Error(`The AniList profile ${who} has no anime or manga on its lists.`);
+    addRatings(items,[]);
+  }catch(e){m.textContent=e.message}
+  b.disabled=false}
 function addRatings(items,notes){
   begin();prevRank=null;const ids=new Set(),from=new Map();let bad=0,why="",extra=0;
   // An entry imported before is found again by its service id, and keeps the genres and names it already had.
-  const KEY={trakt:"trakt",myanimelist:"mal",anilist:"anilist",backloggd:"backloggd",letterboxd:"letterboxd"}, tag=x=>x.external_ids?.[KEY[x.source]]?[x.source,x.medium==="book",x.external_ids[KEY[x.source]]].join():"", past=new Map();
-  for(const id in mine)if(tag(mine[id]))past.set(tag(mine[id]),id);
+  const KEY={trakt:"trakt",myanimelist:"mal",anilist:"anilist",backloggd:"backloggd",letterboxd:"letterboxd"}, past=new Map();
+  // MyAnimeList and AniList entries carry each other's ids, so one list loaded over the other updates it. Trakt numbers repeat across films and shows.
+  const tags=x=>[...new Set([KEY[x.source],"mal","anilist"])].filter(k=>x.external_ids?.[k]).map(k=>[k,k==="trakt"?x.medium:x.medium==="book",x.external_ids[k]].join());
+  for(const id in mine)for(const t of tags(mine[id]))past.set(t,id);
+  const clash=(o,n)=>o&&!o.removed&&["mal","anilist"].some(k=>o.external_ids?.[k]&&n.external_ids[k]&&String(o.external_ids[k])!==String(n.external_ids[k]));
   for(const r of items){let n;try{n=toRow(r)}catch(e){bad++;why||=e.message;continue}
-    const was=past.get(tag(n));if(was){const w=mine[was];n={...n,id:was,title:w.title,medium:w.medium,year:n.year??w.year,genres:n.genres.length?n.genres:w.genres||[],alt_titles:n.alt_titles.length?n.alt_titles:w.alt_titles||[],external_ids:{...w.external_ids,...n.external_ids},...(w.series&&!n.series?{series:w.series}:{})}}
+    const was=tags(n).map(t=>past.get(t)).find(Boolean);if(was){const w=mine[was];n={...n,id:was,title:w.title,medium:w.medium,year:n.year??w.year,genres:n.genres.length?n.genres:w.genres||[],alt_titles:n.alt_titles.length?n.alt_titles:w.alt_titles||[],external_ids:{...w.external_ids,...n.external_ids},...(w.series&&!n.series?{series:w.series}:{})}}
     const ext=[n.source,...(Object.entries(n.external_ids).find(x=>x[1])||[])];
-    if(!was&&ext[2]&&from.has(n.id)&&from.get(n.id).startsWith(n.source+",")&&from.get(n.id)!==String(ext))n.id+="-"+LR.norm(ext[2]);   // two entries of one service on one title, such as two seasons
+    if(!was&&ext[2]&&(clash(mine[n.id],n)||from.has(n.id)&&from.get(n.id).startsWith(n.source+",")&&from.get(n.id)!==String(ext)))n.id+="-"+LR.norm(ext[2]);   // two entries of one service on one title, such as two seasons
     else from.set(n.id,ext[2]?String(ext):"");
     if(n.source==="sample")n.source="manual";
     const o=mine[n.id];if(o&&!o.removed&&(o.ten!=null&&n.ten==null||(o.ten!=null)===(n.ten!=null)&&(o.date||"")>(n.date||"")))continue;
     mine[n.id]=n;ids.add(n.id);if(!ix.byId.has(n.id))extra++}
   if(bad)notes=[`${bad} refused, first reason: ${why}.`,...notes];
-  if(!ids.size){before=null;$("msg").textContent="No newer ratings in these files. "+notes.slice(0,3).join(" ");return}
+  if(!ids.size){before=null;$("msg").textContent="No newer ratings found. "+notes.slice(0,3).join(" ");return}
   set.hideSample=true;draw();finish(`${ids.size} titles imported`,[...ids,"settings"]);
-  $("msg").textContent=`Imported ${ids.size}. ${[...ids].filter(i=>LR.itemOf(ix,mine[i])).length} have known traits and can shape your picks. The rest are saved but do not count yet, because this catalog knows nothing about them. ${notes.slice(0,3).join(" ")}${notes.length>3?` And ${notes.length-3} more notes.`:""}`}
+  const known=[...ids].filter(i=>LR.itemOf(ix,mine[i])).length;
+  $("msg").textContent=`Imported ${ids.size}. ${known===ids.size?"All of them":known} have known traits and can shape your picks. ${known<ids.size?"The rest are saved but do not count yet, because this catalog knows nothing about them. ":""}${notes.slice(0,3).join(" ")}${notes.length>3?` And ${notes.length-3} more notes.`:""}`}
 // ---- Genres for titles the catalog does not know, from AniList and Wikidata. Only when the person asks.
 const unknown=()=>Object.values(mine).filter(r=>!r.removed&&!r.genres?.length&&(!ix.byId.has(r.id)||ix.byId.get(r.id).auto)&&(["imdb","igdb"].some(k=>r.external_ids?.[k])||(r.medium==="anime"||r.medium==="book")&&["mal","anilist"].some(k=>r.external_ids?.[k])));
 const drawLookup=()=>{const n=unknown().length;$("lookup").hidden=!n||looking;$("lookup").textContent=`Look up genres for ${n} titles`;$("lookupNote").hidden=!n||looking};
@@ -215,7 +229,7 @@ async function runLookup(){
   }catch(e){before=null;m.textContent="The lookup did not work: "+e.message}
   looking=false;drawLookup()}
 addEventListener("claude:export",e=>{e.detail.setRows("#rates",ratings().map(r=>({Title:r.title,Medium:r.medium,Rating:score(r),Source:r.source})));e.detail.setRows("#lane",result.lanes[lane].map(p=>({Rank:p.rank,Title:p.item.title,Match:p.match})))});
-const start=d=>{if(d&&M.includes(d.lane))lane=d.lane;draw();if(d?.q){$("q").value=d.q;search()}boot()};
+const start=d=>{if(d&&M.includes(d.lane))lane=d.lane;draw();if(d?.q){$("q").value=d.q;search()}if(location.hash==="#import")$("import").scrollIntoView();boot()};
 const hot=globalThis.claude?.hot;hot?.snapshot?.(()=>({lane,q:$("q").value}));
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 })();

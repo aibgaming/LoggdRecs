@@ -9,11 +9,13 @@ Plain HTML and JavaScript, no build step. It works from any static web host, wit
 | `titles.csv` | About 11,300 titles from Wikidata (CC0), manga filed under books, with traits mapped from genres, and ids on other services |
 | `build-titles/` | Scripts that rebuild `titles.csv`: run 1 to 4 in that folder after `mkdir wd` |
 | `lookup.js`, `genre-rules.json` | Finds genres for imported titles the catalog does not know, from AniList (anime, manga) and Wikidata (the rest). Runs in the browser, needs no server or key, sends only title ids |
+| `anilist.js` | Loads a public AniList list from a profile name, in the browser, with genres, tags and series in one go |
+| `guide.html` | How to export from each service and import here |
 | `sample.js` | Made-up ratings for an invented person |
 | `app.js`, `index.html` | The page, saving and import |
 | `account.js`, `privacy.html` | Sign-in buttons, saving to the account, and what is kept |
 | `importer.js` | Copy of `importers/letterboxd-backloggd/import.js`. Copy again after a change there |
-| `test.js` | `node test.js` (18 checks), `node --test lookup.test.js` (4); `node test.js show` prints the sample picks |
+| `test.js` | `node test.js` (18 checks), `node --test lookup.test.js` (4), `node --test anilist.test.js` (5); `node test.js show` prints the sample picks |
 
 ## Method
 
