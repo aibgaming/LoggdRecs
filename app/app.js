@@ -105,7 +105,7 @@ function drawRates(){
   $("rates").innerHTML=R.slice(0,rateMax).map(r=>`<div class="rate ${r.medium}"><span>${esc(r.title)} <small class="soft">${ONE[r.medium]}${r.source==="sample"?", sample":""}${r.status!=="completed"?", "+r.status.replace("_"," "):""}</small></span><button data-del="${esc(r.id)}" aria-label="Remove ${esc(r.title)}">×</button><div class="sl"><input type="range" min="1" max="10" step="0.5" value="${r.ten??5.5}" data-slide="${esc(r.id)}" id="r-${docId(r.id)}" aria-label="Rating for ${esc(r.title)}"><output>${r.ten==null?"none":score(r)}</output></div></div>`).join("")||"<p>No ratings yet. Find a title above to start.</p>";
   $("moreRates").hidden=R.length<=rateMax;$("cross").value=set.cross*100;$("crossOut").textContent=Math.round(set.cross*100)+"%";
 }
-const draw=()=>{drawPicks();drawRates()};
+const draw=()=>{drawPicks();drawRates();drawLookup()};
 
 // ---- Changes, with what they did and an undo
 let before=null;
@@ -142,6 +142,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   else if(b.id==="moreRates"){rateMax+=100;drawRates()}
   else if(b.id==="unhide"){begin();prevRank=null;set.hidden=[];drawPicks();finish("Hidden titles are back",["settings"])}
   else if(b.id==="clear"||b.id==="restore"){begin();prevRank=null;set.hideSample=b.id==="clear";draw();finish(set.hideSample?"Samples removed":"Samples restored",["settings"])}
+  else if(b.id==="lookup")runLookup();
   else if(b.id==="undo"&&undoState){const u=undoState;undoState=null;mine=u.mine;set=u.set;prevRank=null;draw();save(...u.ids);$("change").hidden=true}
   else if(b.id==="closeChange")$("change").hidden=true;
   else if(b.id==="copy"){const items=ratings().map(r=>({title:r.title,medium:r.medium,year:r.year,rating:r.ten,rating_min:1,rating_max:10,status:r.status,date:r.date,source:r.source,external_ids:r.external_ids||{},genres:r.genres||[],alt_titles:r.alt_titles||[],...(r.series?{series:r.series}:{}),...(r.liked?{liked:true}:{}),...(r.hours?{hours:r.hours}:{})}));
@@ -176,6 +177,22 @@ function addRatings(items,notes){
   if(!ids.size){before=null;$("msg").textContent="No newer ratings in these files. "+notes.slice(0,3).join(" ");return}
   set.hideSample=true;draw();finish(`${ids.size} titles imported`,[...ids,"settings"]);
   $("msg").textContent=`Imported ${ids.size}. ${[...ids].filter(i=>LR.itemOf(ix,mine[i])).length} have known traits and can shape your picks. The rest are saved but do not count yet, because this catalog knows nothing about them. ${notes.slice(0,3).join(" ")}${notes.length>3?` And ${notes.length-3} more notes.`:""}`}
+// ---- Genres for titles the catalog does not know, from AniList and Wikidata. Only when the person asks.
+const unknown=()=>Object.values(mine).filter(r=>!r.removed&&!r.genres?.length&&(!ix.byId.has(r.id)||ix.byId.get(r.id).auto)&&(["imdb","igdb"].some(k=>r.external_ids?.[k])||(r.medium==="anime"||r.medium==="book")&&["mal","anilist"].some(k=>r.external_ids?.[k])));
+const drawLookup=()=>{const n=unknown().length;$("lookup").hidden=!n||looking;$("lookup").textContent=`Look up genres for ${n} titles`;$("lookupNote").hidden=!n||looking};
+let looking=false;
+async function runLookup(){
+  if(looking)return;const rows=unknown();looking=true;drawLookup();const m=$("msg");m.textContent=`Looking up ${rows.length} titles…`;
+  try{const[{lookup,guessSeries},rules]=await Promise.all([import("./lookup.js"),fetch("genre-rules.json").then(r=>{if(!r.ok)throw Error("The genre rules did not load.");return r.json()})]);
+    const{patches,failed}=await lookup(rows,{rules,onProgress:n=>m.textContent=`Looked up ${Math.min(n,rows.length)} of ${rows.length} titles…`});
+    const ids=[];let n=0;begin();prevRank=null;
+    for(const[id,p]of patches){const r=mine[id];if(!r||r.removed)continue;if(p.genres.length)n++;
+      mine[id]={...r,...(p.series&&!r.series?{series:p.series}:{}),genres:p.genres,year:r.year??p.year,alt_titles:[...new Set([...(r.alt_titles||[]),...p.alt_titles])].filter(t=>t!==r.title),external_ids:{...p.external_ids,...r.external_ids}};ids.push(id)}
+    if(ids.length)for(const[id,s]of guessSeries(Object.values(mine).filter(r=>!r.removed))){mine[id]={...mine[id],series:s};ids.push(id)}
+    if(ids.length){draw();finish(`Genres found for ${n} titles`,[...new Set(ids)])}else before=null;
+    m.textContent=`Found genres for ${n} of ${rows.length} titles.`+(failed.length?` Some lookups failed (${failed.join(", ")}). You can try again.`:"");
+  }catch(e){before=null;m.textContent="The lookup did not work: "+e.message}
+  looking=false;drawLookup()}
 addEventListener("claude:export",e=>{e.detail.setRows("#rates",ratings().map(r=>({Title:r.title,Medium:r.medium,Rating:score(r),Source:r.source})));e.detail.setRows("#lane",result.lanes[lane].map(p=>({Rank:p.rank,Title:p.item.title,Match:p.match})))});
 const start=d=>{if(d&&M.includes(d.lane))lane=d.lane;draw();if(d?.q){$("q").value=d.q;search()}boot()};
 const hot=globalThis.claude?.hot;hot?.snapshot?.(()=>({lane,q:$("q").value}));

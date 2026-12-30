@@ -8,10 +8,11 @@ Plain HTML and JavaScript, no build step, no server. It works from any static we
 | `catalog.js` | 388 hand-written titles with taste traits: 40 per medium, plus games added to cover a real library |
 | `titles.csv` | About 11,300 titles from Wikidata (CC0), manga filed under books, with traits mapped from genres, and ids on other services |
 | `build-titles/` | Scripts that rebuild `titles.csv`: run 1 to 4 in that folder after `mkdir wd` |
+| `lookup.js`, `genre-rules.json` | Finds genres for imported titles the catalog does not know, from AniList (anime, manga) and Wikidata (the rest). Runs in the browser, needs no server or key, sends only title ids |
 | `sample.js` | Made-up ratings for an invented person |
 | `app.js`, `index.html` | The page, saving and import |
 | `importer.js` | Copy of `importers/letterboxd-backloggd/import.js`. Copy again after a change there |
-| `test.js` | `node test.js` (18 checks); `node test.js show` prints the sample picks |
+| `test.js` | `node test.js` (18 checks), `node --test lookup.test.js` (4); `node test.js show` prints the sample picks |
 
 ## Method
 
@@ -36,7 +37,7 @@ Hide one rated title and its whole series, predict it from the rest, then ask: o
 | Movies | 20 | 68% (16 titles) | 70% | 57% |
 | Manga | 22 | 63% | 73% | 67% |
 
-Most of the anime gain comes from AniList's finer genres and tags on the rated titles (old settings with those genres: 68%). Those tags were fetched once for that person's own titles only and travel with their ratings file, because AniList bars mass collection. An import of the raw files finds traits for 405 of 850 titles; the enriched file finds 817.
+Most of the anime gain comes from AniList's finer genres and tags on the rated titles (old settings with those genres: 68%). Those tags were fetched once for that person's own titles only and travel with their ratings file, because AniList bars mass collection. An import of the raw files finds traits for 405 of 850 titles. After the app's genre lookup it is 814.
 
 One person, and settings were picked on the same ratings, so expect a little less on new ones. Games are uncertain by about 7 points either way; movies and manga by far more.
 
