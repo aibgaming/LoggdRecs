@@ -62,7 +62,7 @@ async function startSignIn(url, env, p) {
 }
 
 async function finishSignIn(req, url, env, p) {
-  const back = (why, ...cookies) => go(why ? `/?signin=${why}` : '/', [setCookie(SIGNIN, '', 0), ...cookies]);
+  const back = (why, ...cookies) => go(why ? `/login?signin=${why}` : '/', [setCookie(SIGNIN, '', 0), ...cookies]);
   const [forProvider, state, verifier] = cookie(req, SIGNIN).split('.'), q = url.searchParams;
   if (!state || forProvider !== p || q.get('state') !== state) return back('expired');
   if (!q.get('code')) return back(q.get('error') === 'access_denied' ? 'cancelled' : 'failed');
@@ -119,7 +119,7 @@ async function writeRatings(req, env, user) {
 async function route(req, env) {
   const url = new URL(req.url), path = url.pathname, m = /^\/api\/auth\/(google|github)\/(start|callback)$/.exec(path);
   if (m && req.method === 'GET') {
-    if (!available(env).includes(m[1])) return go('/?signin=off');
+    if (!available(env).includes(m[1])) return go('/login?signin=off');
     return m[2] === 'start' ? startSignIn(url, env, m[1]) : finishSignIn(req, url, env, m[1]);
   }
   if (!['/api/me', '/api/ratings', '/api/signout'].includes(path)) return reply({ error: 'Not found.' }, 404);

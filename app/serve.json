@@ -1,0 +1,1 @@
+{ "rewrites": [{ "source": "/ratings", "destination": "/index.html" }, { "source": "/tweaking", "destination": "/index.html" }, { "source": "/login", "destination": "/index.html" }] }
