@@ -4,7 +4,8 @@
   "name": "loggdrecs",
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./app", "run_worker_first": ["/api/*"] },
+  // Ratings, Tweaking and Login are addresses inside index.html (app/pages.js), so unknown addresses are answered with it.
+  "assets": { "directory": "./app", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "loggd-recs-db", "database_id": "027cf350-8c0c-4c14-a28c-b862aeaa0aba" }],
   // Keeps plain text variables that were added in the dashboard, such as the sign-in client IDs. Without it a deploy deletes them.
   "keep_vars": true,

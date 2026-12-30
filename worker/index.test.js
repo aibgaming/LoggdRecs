@@ -35,7 +35,7 @@ test('signed out: no database is touched, and only sign-ins that are set up are 
   assert.deepEqual(await (await call('/api/me')).json(), { user: null, providers: ['github'] });
   assert.equal((await call('/api/me', { jar: '__Host-session=junk' })).status, 200);      // before any table exists
   assert.equal((await call('/api/ratings')).status, 401);
-  assert.equal((await call('/api/auth/google/start')).headers.get('location'), '/?signin=off');
+  assert.equal((await call('/api/auth/google/start')).headers.get('location'), '/login?signin=off');
   assert.deepEqual((await (await worker.fetch(new Request(ORIGIN + '/api/me'), {})).json()).providers, []);
 });
 test('Google and GitHub both sign in, and coming back finds the same account', async () => {
@@ -50,17 +50,17 @@ test('Google and GitHub both sign in, and coming back finds the same account', a
 });
 test('a sign-in begun elsewhere, or cancelled, or meant for another app, is refused', async () => {
   const s = await call('/api/auth/github/start');
-  assert.equal((await call('/api/auth/github/callback?code=c&state=wrong', { jar: cookies(s) })).headers.get('location'), '/?signin=expired');
-  assert.equal((await call('/api/auth/github/callback?code=c&state=undefined')).headers.get('location'), '/?signin=expired');
+  assert.equal((await call('/api/auth/github/callback?code=c&state=wrong', { jar: cookies(s) })).headers.get('location'), '/login?signin=expired');
+  assert.equal((await call('/api/auth/github/callback?code=c&state=undefined')).headers.get('location'), '/login?signin=expired');
   const st = new URL(s.headers.get('location')).searchParams.get('state');
-  assert.equal((await call(`/api/auth/google/callback?code=c&state=${st}`, { jar: cookies(s) })).headers.get('location'), '/?signin=expired');
-  assert.equal((await call(`/api/auth/github/callback?error=access_denied&state=${st}`, { jar: cookies(s) })).headers.get('location'), '/?signin=cancelled');
+  assert.equal((await call(`/api/auth/google/callback?code=c&state=${st}`, { jar: cookies(s) })).headers.get('location'), '/login?signin=expired');
+  assert.equal((await call(`/api/auth/github/callback?error=access_denied&state=${st}`, { jar: cookies(s) })).headers.get('location'), '/login?signin=cancelled');
   replies.google.id_token = replies.jwt({ aud: 'other', iss: 'https://accounts.google.com', exp: 9e9, sub: '1' });
-  assert.equal((await signIn('google')).to, '/?signin=failed');
+  assert.equal((await signIn('google')).to, '/login?signin=failed');
 });
 test('new accounts stop at the limit, old ones still get in', async () => {
   env.MAX_USERS = '1'; assert.equal((await signIn('github')).to, '/');
-  assert.equal((await signIn('google')).to, '/?signin=full'); assert.equal((await signIn('github')).to, '/');
+  assert.equal((await signIn('google')).to, '/login?signin=full'); assert.equal((await signIn('github')).to, '/');
 });
 test('ratings are saved, changed, removed and paged, and kept apart between people', async () => {
   const a = await signIn('github'), b = await signIn('google'), many = Array.from({ length: 650 }, (_, i) => row('movie:tëst "' + i, 1 + i % 10));

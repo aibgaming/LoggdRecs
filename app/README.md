@@ -1,6 +1,6 @@
 # LoggdRecs app (first version 22 December 2026, tuned on one person's real ratings 29 December 2026)
 
-Plain HTML and JavaScript, no build step. It works from any static web host, with ratings kept in the browser. With `worker/` behind it, people can sign in and keep ratings in an account. The engine has no page code in it, so it can move to a server unchanged when live lookups are added.
+Plain HTML and JavaScript, no build step. It works from any static web host that answers `/ratings`, `/tweaking` and `/login` with `index.html` (`serve.json` does this for `npm start`), with ratings kept in the browser. With `worker/` behind it, people can sign in and keep ratings in an account. The engine has no page code in it, so it can move to a server unchanged when live lookups are added.
 
 | File | What it does |
 |---|---|
@@ -12,8 +12,10 @@ Plain HTML and JavaScript, no build step. It works from any static web host, wit
 | `anilist.js` | Loads a public AniList list from a profile name, in the browser, with genres, tags and series in one go |
 | `guide.html` | How to export from each service and import here |
 | `sample.js` | Made-up ratings for an invented person |
-| `app.js`, `index.html` | The page, saving and import |
-| `account.js`, `privacy.html` | Sign-in buttons, saving to the account, and what is kept |
+| `index.html`, `pages.js` | The header and the Home, Ratings, Tweaking and Login pages, which share one loaded app |
+| `app.js` | Picks, ratings, saving and import |
+| `site.css` | Colours, type and header, shared with `guide.html` and `privacy.html` |
+| `account.js`, `privacy.html` | The header button, login page, saving to the account, and what is kept |
 | `importer.js` | Copy of `importers/letterboxd-backloggd/import.js`. Copy again after a change there |
 | `test.js` | `node test.js` (18 checks), `node --test lookup.test.js` (4), `node --test anilist.test.js` (5); `node test.js show` prints the sample picks |
 

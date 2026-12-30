@@ -2,7 +2,7 @@
 // Without a server (npm start, or any static host) open() returns null and ratings stay in this browser.
 (() => {
 const bytes = (s) => new TextEncoder().encode(s).length;
-const WHY = { cancelled: "Sign-in was cancelled.", expired: "That sign-in took too long or began in another tab. Try again.", failed: "Sign-in did not work. Try again.", off: "That sign-in is not set up yet.", full: "All places are taken for now, so no new account was made. Your ratings still work in this browser." };
+const WHY = { deleted: "Your account and everything saved in it are deleted.", cancelled: "Sign-in was cancelled.", expired: "That sign-in took too long or began in another tab. Try again.", failed: "Sign-in did not work. Try again.", off: "That sign-in is not set up yet.", full: "All places are taken for now, so no new account was made. Your ratings still work in this browser." };
 
 async function call(path, init) {
   const r = await fetch("/api/" + path, { signal: AbortSignal.timeout(20000), ...init });
@@ -60,30 +60,52 @@ const G = `<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><p
 const H = `<svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>`;
 const LABEL = { google: "Google", github: "GitHub" }, ICON = { google: G, github: H };
 
-// settle(): saves what is pending and says whether everything is safe in the account.
-function show(acct, settle) {
-  const box = document.getElementById("account"), why = new URLSearchParams(location.search).get("signin");
-  if (why) history.replaceState(null, "", location.pathname);
-  box.replaceChildren(); if (!acct) return;
-  const note = document.createElement("p"); note.className = "small"; note.setAttribute("role", "status"); note.textContent = WHY[why] || "";
-  const row = document.createElement("div"); row.className = "row";
-  if (acct.user) {
-    const who = document.createElement("span"); who.textContent = `Signed in with ${LABEL[acct.user.provider]} as ${acct.user.name}`;
-    const button = (text, act) => { const b = document.createElement("button"); b.textContent = text; b.onclick = async () => { b.disabled = true; try { await act(b); } catch (e) { note.textContent = e.message; } b.disabled = false; }; return b; };
-    let sure = false;
-    row.append(who, button("Sign out", async () => {
+// Fills in the header button and, on index.html, the login page. settle(): saves what is pending and says whether everything
+// is safe in the account. failed: the server did not answer, so whether someone is signed in is not known.
+function show(acct, settle = async () => true, failed = false) {
+  const $ = (id) => document.getElementById(id), user = acct?.user, who = $("who");
+  async function logOut(note) {
+    note.hidden = false; note.textContent = "Logging out…";
+    try {
       if (!await settle()) throw Error("Your latest changes are not saved yet, so you are still signed in. Try again in a moment.");
-      await call("signout", { method: "POST" }); location.reload();
-    }), button("Delete account", async (b) => {
-      if (!sure) { sure = true; b.textContent = "Yes, delete it all"; note.textContent = "This removes your account and every rating saved in it, for good. Use Copy ratings first if you want to keep them."; return; }
-      await call("me", { method: "DELETE" }); location.reload();
-    }));
-  } else if (acct.providers.length) {
-    for (const p of acct.providers) { const a = document.createElement("a"); a.className = "signin"; a.href = `/api/auth/${p}/start`; a.innerHTML = ICON[p]; a.append(`Sign in with ${LABEL[p]}`); row.append(a); }
-    const s = document.createElement("small"); s.className = "soft"; s.innerHTML = `Keeps your ratings on every device. The ratings in this browser move to your account.${acct.providers.length > 1 ? " Google and GitHub make separate accounts, so use the same one each time." : ""} <a href="privacy.html">Privacy</a>`; row.append(s);
+      await call("signout", { method: "POST" }); location.assign("/");
+    } catch (e) { note.textContent = e.message; }
   }
-  if (note.textContent || acct.user) row.append(note);
-  box.append(row);
+  who.classList.remove("wait"); who.classList.toggle("in", !!user);
+  if (user) {
+    $("whoLink").textContent = "Signed in"; $("whoName").textContent = `${user.name}, with ${LABEL[user.provider]}`;
+    $("whoOut").onclick = () => logOut($("whoNote"));
+    // A mouse opens the menu by hovering and a click goes to the login page. A finger cannot hover, so its tap opens the menu.
+    let touch = false;
+    $("whoLink").addEventListener("pointerdown", (e) => touch = e.pointerType !== "mouse");
+    $("whoLink").addEventListener("click", (e) => { if (touch) { e.preventDefault(); who.classList.toggle("open"); } touch = false; });
+    document.addEventListener("click", (e) => { if (!$("whoLink").contains(e.target) && e.target !== $("whoOut")) who.classList.remove("open"); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") { who.classList.remove("open"); if (who.contains(document.activeElement)) document.activeElement.blur(); } });
+  }
+  if (!$("login")) return;
+
+  const why = new URLSearchParams(location.search).get("signin"), note = $("loginNote");
+  if (why) history.replaceState(null, "", location.pathname);
+  note.textContent = failed ? "The server did not answer, so you cannot sign in right now. Reload to try again." : !user && acct?.providers.length === 0 || !acct ? "Sign-in is not set up on this copy of the site. Your ratings stay in this browser." : WHY[why] || "";
+  note.hidden = !note.textContent; $("loginWait").hidden = true;
+  if (user) {
+    $("loginTitle").textContent = "Your account"; $("signedIn").hidden = false;
+    $("signedAs").textContent = `Signed in with ${LABEL[user.provider]} as ${user.name}`;
+    $("logout").onclick = () => logOut(note);
+    const box = $("sure"), text = $("sureText"), yes = $("sureYes"), agreed = () => text.value.trim().toUpperCase() === "DELETE";
+    $("delete").onclick = () => { text.value = ""; yes.disabled = true; $("sureNote").textContent = ""; box.showModal(); text.focus(); };
+    $("sureNo").onclick = () => box.close();
+    text.oninput = () => yes.disabled = !agreed();
+    box.querySelector("form").onsubmit = async (e) => {
+      e.preventDefault(); if (!agreed() || yes.disabled) return;
+      yes.disabled = true; $("sureNote").textContent = "Deleting…";
+      try { await settle(); await call("me", { method: "DELETE" }); location.assign("/login?signin=deleted"); }
+      catch (err) { $("sureNote").textContent = err.message; yes.disabled = false; }
+    };
+  } else if (acct?.providers.length) {
+    $("signedOut").hidden = false; $("twoAccounts").hidden = acct.providers.length < 2;
+    for (const p of acct.providers) { const a = document.createElement("a"); a.className = "btn"; a.href = `/api/auth/${p}/start`; a.innerHTML = ICON[p]; a.append(`Sign in with ${LABEL[p]}`); $("providers").append(a); }
+  }
 }
 globalThis.LR_ACCOUNT = { open, merge, show };
 })();
