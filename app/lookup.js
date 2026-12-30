@@ -2,7 +2,7 @@
 // Anime and manga: AniList, only for titles on the person's own list (its terms bar mass collection). Everything else: Wikidata (CC0).
 // Only title ids are sent: no scores, no names, no account details.
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const chunks = (a, n) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 const SKIP_TAG = /Protagonist|Primarily|Heterosexual|Shounen|Seinen|Shoujo|CGI|Nudity|Chibi/;
 
@@ -37,7 +37,11 @@ async function fromAniList(rows, { fetchFn, pause, step }) {
       step(part.length); await wait(2200 * pause);                 // AniList allows 30 requests a minute
     }
   }
-  // Seasons, films and spin-offs on the same list are joined into one series.
+  return describe(found);
+}
+
+// found: Map(any key -> AniList entry). Seasons, films and spin-offs on the same list are joined into one series.
+export function describe(found) {
   const parent = new Map(), byId = new Map([...found.values()].map((m) => [m.id, m]));
   const root = (x) => { while (parent.has(x)) x = parent.get(x); return x; };
   for (const m of byId.values()) for (const e of m.relations?.edges || []) if (SAME_SERIES.has(e.relationType) && byId.has(e.node.id)) { const a = root(m.id), b = root(e.node.id); if (a !== b) parent.set(a, b); }

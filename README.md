@@ -19,11 +19,14 @@ There is no build step. The app is plain HTML and JavaScript. Your ratings stay 
 
 ## Bring in your ratings
 
+The site has a [step-by-step guide](app/guide.html) for each service.
+
 | Service | File |
 |---|---|
+| AniList | None: type your profile name and the public list is loaded |
 | Trakt | Zip from its data export |
 | MyAnimeList | Anime and manga export (`.xml.gz`) |
-| Backloggd | JSON and CSV from the browser toolkit, together |
+| Backloggd | JSON and CSV from the [Toolkittd](https://github.com/jolacdev/Toolkittd) browser extension, together |
 | Letterboxd | Zip from Settings, Export your data |
 
 `sync/` is a separate command-line tool that fetches lists from the Trakt, AniList and MyAnimeList services. It has only been tried on sample data.
