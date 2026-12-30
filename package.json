@@ -4,9 +4,10 @@
   "private": true,
   "description": "Personal recommendations across movies, shows, anime, books and video games",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22.13" },
   "scripts": {
     "start": "npx --yes serve app",
-    "test": "node app/test.js && node --test app/lookup.test.js app/anilist.test.js importers/letterboxd-backloggd/test/*.test.js sync/*.test.js"
+    "dev": "npx --yes wrangler dev",
+    "test": "node app/test.js && node --test app/lookup.test.js app/anilist.test.js worker/*.test.js importers/letterboxd-backloggd/test/*.test.js sync/*.test.js"
   }
 }

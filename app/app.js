@@ -13,8 +13,8 @@ $("size").textContent=ix.items.length.toLocaleString();
 // ---- Ratings in play: the person's own, laid over the samples until those are removed
 function ratings(){const all=new Map();if(!set.hideSample)samples.forEach(r=>all.set(r.id,r));for(const id in mine)mine[id].removed?all.delete(id):all.set(id,mine[id]);return[...all.values()]}
 
-// ---- Saving: private storage tied to the viewer; this browser only when that is unavailable
-let store=null, ready=false; const dirty=new Set();
+// ---- Saving: to the account when signed in (account.js), or private storage on claude.ai; otherwise this browser only
+let store=null, acct=null, moving=false, ready=false; const dirty=new Set();
 const docId=id=>{let a=0xdeadbeef,b=0x41c6ce57;for(const ch of id){const c=ch.codePointAt(0);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}return"r"+(a>>>0).toString(36)+(b>>>0).toString(36)};
 const say=t=>$("save").textContent=t;
 // Ratings are spread over 32 documents, so an import of thousands is 32 writes. An update touches only its own rows.
@@ -23,12 +23,27 @@ let chain=Promise.resolve();
 function save(...ids){ids.forEach(i=>dirty.add(i));if(ready)chain=chain.then(flush)}
 async function flush(){
   if(!dirty.size)return;const ids=[...dirty];dirty.clear();
-  try{ if(store){say("Saving…");const parts={};
+  try{ if(acct?.user){say("Saving…");const rows={};for(const id of ids)if(id!=="settings")rows[id]=mine[id]||null;
+        const others=await acct.save(rows,ids.includes("settings")?set:null);
+        if(moving){localStorage.removeItem("loggdrecs-1");moving=false}
+        say("Saved to your account");if(others)await refresh(true)}
+      else if(store){say("Saving…");const parts={};
         for(const id of ids)if(id==="settings")await store.doc("settings").set({...set});else (parts[shard(id)]??={})[docId(id)]=JSON.stringify(mine[id]||null);
         for(const k in parts){const ref=store.doc(k);if(have.has(k))await ref.update({rows:parts[k]});else{await ref.set({rows:parts[k]});have.add(k)}}say("Saved to your account");}
       else{localStorage.setItem("loggdrecs-1",JSON.stringify({mine,set}));say("Saved in this browser only")} }
-  catch(e){ids.forEach(i=>dirty.add(i));say("Not saved. Your next change will try again.")}
+  catch(e){ids.forEach(i=>dirty.add(i));
+    if(e.status===401){const kept={};dirty.forEach(i=>{if(mine[i])kept[i]=mine[i]});if(!moving)localStorage.setItem("loggdrecs-1",JSON.stringify({mine:kept,set}));say("You were signed out. Reload and sign in again to save your last changes.")}
+    else say("Not saved. Your next change will try again."+(e.status===429?" "+e.message:""))}
 }
+// Another device may have saved since this page was opened. Checked when the page comes back into view.
+let checked=0;
+async function refresh(known){
+  checked=Date.now();
+  try{ if(!await acct.changed()&&!known)return;
+    const rows=await acct.rows();if(before){acct.rev=-1;return}apply(rows,acct.settings);undoState=null;$("change").hidden=true;prevRank=null;draw() }
+  catch(e){if(e.status===401)say("You were signed out. Reload to sign in again.")}
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&acct?.user&&ready&&!dirty.size&&Date.now()-checked>60000)chain=chain.then(()=>refresh())});
 async function boot(){
   say("Loading saved ratings…");
   try{ const c=globalThis.claude, wait=(p,ms)=>Promise.race([p,new Promise((_,n)=>setTimeout(()=>n(Error("slow")),ms))]);
@@ -37,9 +52,15 @@ async function boot(){
         if(!snap.docs.length&&snap.metadata?.fromCache)throw Error("not confirmed");
         snap.docs.forEach(d=>{const v=d.data();if(d.id==="settings")s=v;else if(v?.rows){have.add(d.id);for(const k in v.rows){const x=JSON.parse(v.rows[k]);if(x?.id)got[x.id]=x}}});
         apply(got,s);store=col;say("Saved to your account")}}
-    if(!store){const v=JSON.parse(localStorage.getItem("loggdrecs-1")||"null");if(v)apply(v.mine,v.set);say("Saved in this browser only")}
+    if(!c&&(acct=await LR_ACCOUNT.open())?.user){
+      const rows=await acct.rows(),v=JSON.parse(localStorage.getItem("loggdrecs-1")||"null");apply(rows,acct.settings||v?.set);checked=Date.now();
+      if(v){moving=true;const add=LR_ACCOUNT.merge(mine,v.mine||{});Object.assign(mine,add);Object.keys(add).forEach(i=>dirty.add(i));
+        set={...set,hideSample:set.hideSample||!!v.set?.hideSample,hidden:[...new Set([...set.hidden,...(v.set?.hidden||[])])]};dirty.add("settings")}
+      say("Saved to your account")}
+    else if(!store){const v=JSON.parse(localStorage.getItem("loggdrecs-1")||"null");if(v)apply(v.mine,v.set);say("Saved in this browser only")}
     ready=true;
   }catch(e){say("Could not load saved ratings. Changes here will not be kept. Reload to try again.")}
+  LR_ACCOUNT.show(acct,async()=>{save();await chain;return!dirty.size});
   if(ready)save();draw();
 }
 function apply(got,s){const local={};dirty.forEach(i=>{if(i!=="settings")local[i]=mine[i]});mine=got||{};for(const i in local)local[i]?mine[i]=local[i]:delete mine[i];

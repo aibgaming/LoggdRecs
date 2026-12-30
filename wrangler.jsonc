@@ -1,9 +1,14 @@
 {
-  // Serves the app folder as a plain website. No server code yet.
+  // Serves the app folder as a website. Only /api/* runs code (sign-in and saved ratings), so page views cost nothing.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "loggdrecs",
+  "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./app" },
-  // Lets Cloudflare build a preview of each pull request. It must be here, and can be empty.
+  "assets": { "directory": "./app", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "loggd-recs-db", "database_id": "027cf350-8c0c-4c14-a28c-b862aeaa0aba" }],
+  // New accounts stop at this number. Existing ones keep working.
+  "vars": { "MAX_USERS": "20" },
+  // Lets Cloudflare build a preview of each pull request. Kept empty on purpose: previews get no database and no
+  // sign-in, so they can never reach real people's ratings.
   "previews": {}
 }
