@@ -433,7 +433,7 @@ async function importFiles(files, { pageStatus = 'completed' } = {}) {
       const got = await readZip(bytes, (n) => letterboxdKind(n) !== null || TRAKT_FILE.test(n));
       results.push(Object.keys(got).some((n) => TRAKT_FILE.test(n)) ? importTrakt(got) : importLetterboxd(got));
     }
-    else if (/\.xml\.gz$/i.test(name)) results.push(importMal(new TextDecoder().decode(await inflate(bytes, MAX_FILE_BYTES, 'gzip'))));
+    else if (/\.gz$/i.test(name)) results.push(importMal(new TextDecoder().decode(await inflate(bytes, MAX_FILE_BYTES, 'gzip'))));
     else if (/\.xml$/i.test(name)) results.push(importMal(text()));
     else if (/\.json$/i.test(name)) {
       let list; try { list = JSON.parse(text()); } catch { throw new Error(`"${name}" is not a readable JSON file.`); }

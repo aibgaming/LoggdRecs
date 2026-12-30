@@ -1,4 +1,5 @@
 build-titles
 README.md
 test.js
+anilist.test.js
 lookup.test.js

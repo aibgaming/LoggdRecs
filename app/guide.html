@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Bring in your data · LoggdRecs</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121014);--ink:light-dark(#17131a,#f6f2f7);--soft:light-dark(#625b68,#b5adbb);--line:light-dark(#ddd8e0,#38323d);--field:light-dark(#f4f1f5,#1e1a22);
+--movie:#c91f37;--show:#ffb300;--anime:#ff7db0;--game:#2b4eff}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;padding-bottom:48px}
+h1,h2,h3,p,ol{margin:0}h1{font-size:34px;font-weight:850;font-stretch:120%;line-height:1.05}h2{font-size:26px;font-weight:800;font-stretch:112%;line-height:1.1}h3{font-size:18px;line-height:1.2;font-weight:750;margin-top:20px}
+a{color:inherit;text-underline-offset:3px}:focus-visible{outline:3px solid var(--game);outline-offset:2px}
+header,main{max-width:1000px;margin:auto;padding:22px 20px}header{display:grid;gap:12px}header p{max-width:66ch}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:calc(100% - 40px);max-width:960px;margin:auto}
+nav a{background:var(--c);color:var(--on);padding:14px 12px 16px;min-height:44px;font-weight:800;font-stretch:108%;overflow-wrap:anywhere}nav a:focus-visible{outline-color:currentColor;outline-offset:-6px}
+nav small{display:block;font-weight:500;font-stretch:100%;font-size:14px}
+.movie{--c:var(--movie);--on:#fff}.show{--c:var(--show);--on:#24121a}.anime{--c:var(--anime);--on:#24121a}.game{--c:var(--game);--on:#fff}
+section{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:10px 32px;padding:30px 0;border-bottom:1px solid var(--line)}
+section>div:first-child{border-left:10px solid var(--c,var(--ink));padding-left:14px;align-self:start}section>div:first-child p{color:var(--soft);font-size:14px;margin-top:6px}
+ol{padding-left:24px;display:grid;gap:8px;max-width:62ch}h3+ol,h3+p{margin-top:8px}ol+p,p+p{margin-top:12px}section p{max-width:62ch}
+.tip{background:var(--field);border-radius:6px;padding:10px 14px;font-size:15px}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;justify-self:start}
+@media(max-width:720px){section{grid-template-columns:minmax(0,1fr)}nav{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:32px}}
+</style></head><body>
+<header><p><a href="./">Back to LoggdRecs</a></p><h1>Bring in your data</h1><p>Get your ratings out of the sites you already use, then load them into LoggdRecs. Use as many sites as you like. AniList needs only your profile name. The others give you a file.</p></header>
+<nav aria-label="Sites"><a class="anime" href="#anilist">AniList<small>Anime, manga</small></a><a class="anime" href="#myanimelist">MyAnimeList<small>Anime, manga</small></a><a class="show" href="#trakt">Trakt<small>Movies, shows</small></a><a class="movie" href="#letterboxd">Letterboxd<small>Movies</small></a><a class="game" href="#backloggd">Backloggd<small>Games</small></a></nav>
+<main>
+<section id="anilist" class="anime"><div><h2>AniList</h2><p>Anime and manga. No file needed.</p></div><div>
+<ol><li>Check that your AniList profile is public. A private one cannot be read.</li><li>In LoggdRecs, go to <a href="./#import">Ratings</a> and type your AniList name, or paste the address of your profile.</li><li>Press <b>Load from AniList</b>.</li></ol>
+<p>Scores, statuses, finish dates and genres all come through. Press it again later to pick up changes. Your browser asks AniList directly, and only your profile name is sent.</p></div></section>
+<section id="myanimelist" class="anime"><div><h2>MyAnimeList</h2><p>Anime and manga. Two files.</p></div><div>
+<ol><li>Sign in to MyAnimeList in a browser and open its <a href="https://myanimelist.net/panel.php?go=export" rel="noopener">export page</a>.</li><li>Choose <b>Anime List</b> and press <b>Export My List</b>.</li><li>If you track manga, do the same with <b>Manga List</b>.</li><li>Import the files as they are. They end in .gz, and there is no need to unpack them.</li></ol>
+<p>If you keep the same list on AniList and MyAnimeList, one of them is enough. Loading both will not double your titles.</p></div></section>
+<section id="trakt" class="show"><div><h2>Trakt</h2><p>Movies and shows. One zip.</p></div><div>
+<ol><li>Sign in to Trakt in a browser and open <a href="https://trakt.tv/settings/data" rel="noopener">Settings, Data</a>.</li><li>Press <b>Export now</b>. A free account is enough.</li><li>Trakt prepares the zip, which can take a while. Look for the download on that page or in your email.</li><li>Import the zip.</li></ol>
+<p>Ratings, watched titles, favorites and your watchlist are used. Ratings for single episodes and seasons are not.</p></div></section>
+<section id="letterboxd" class="movie"><div><h2>Letterboxd</h2><p>Movies. One zip.</p></div><div>
+<ol><li>Sign in to Letterboxd in a browser. The app has no export.</li><li>Open <a href="https://letterboxd.com/settings/data/" rel="noopener">Settings</a> and find the data or <b>Import &amp; Export</b> tab.</li><li>Press <b>Export your data</b> and save the zip.</li><li>Import the zip.</li></ol>
+<p>Ratings, watched films, diary dates and your watchlist are used. Reviews and lists are not.</p></div></section>
+<section id="backloggd" class="game"><div><h2>Backloggd</h2><p>Games. Two files from a browser extension, or a spreadsheet.</p></div><div>
+<p>Backloggd has no export of its own, so there are two ways to do it.</p>
+<h3>With the Toolkittd extension</h3>
+<ol><li>On a computer, add <a href="https://addons.mozilla.org/en-US/firefox/addon/toolkittd/" rel="noopener">Toolkittd for Firefox</a>. For other browsers, see <a href="https://github.com/jolacdev/Toolkittd" rel="noopener">its project page</a>.</li><li>Sign in to Backloggd and open <a href="https://backloggd.com/settings/data/" rel="noopener">Settings, Data</a>.</li><li>Under <b>Export game collection</b>, press <b>Export</b>. Keep played, playing, backlog and wishlist ticked, then press <b>Export</b> again. A big collection takes a while.</li><li>You get a .json and a .csv file. Import both at the same time.</li></ol>
+<p class="tip">Toolkittd is a free, open source extension made by someone else. Neither Backloggd nor LoggdRecs makes or checks it, and it can stop working when Backloggd changes.</p>
+<h3>With a spreadsheet</h3>
+<ol><li>Download the <a download="backloggd-template.csv" href="data:text/csv;charset=utf-8,Game%2CYear%20Released%2CRating%2CStatus%2CDate%20Played%0A">empty template</a> and open it in any spreadsheet app.</li><li>Add a row for each game. Only the name is required. Ratings go from 0.5 to 5. Status is one of Completed, Played, Retired, Mastered, Playing, Shelved, Abandoned, Backlog or Wishlist. Write dates like 2024-03-02.</li><li>Save it as CSV and import it.</li></ol></div></section>
+<section id="import"><div><h2>Import the files</h2></div><div>
+<ol><li>In LoggdRecs, go to <a href="./#import">Ratings</a> and press <b>Import files</b>.</li><li>Choose your files. You can pick files from several sites at once.</li><li>If a button offers to look up genres, press it. More of your titles will then count towards your picks.</li></ol>
+<p>The sample ratings disappear after your first import. If something looks wrong, press <b>Undo</b> right away.</p>
+<p><b>Did your Mac unpack the zip?</b> Safari often does. Right-click the folder, choose Compress, and import the new zip.</p>
+<p><b>Importing again later is safe.</b> Titles you already have are updated, not added twice.</p>
+<p><b>Your files stay with you.</b> They are read in your browser and not uploaded. Only what the picks need is kept, such as titles, ratings, statuses and dates.</p>
+<p><a class="go" href="./#import">Go to import</a></p></div></section>
+</main></body></html>
