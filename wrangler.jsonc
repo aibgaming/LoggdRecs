@@ -3,5 +3,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "loggdrecs",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./app" }
+  "assets": { "directory": "./app" },
+  // Lets Cloudflare build a preview of each pull request. It must be here, and can be empty.
+  "previews": {}
 }
