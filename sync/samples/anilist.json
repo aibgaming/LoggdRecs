@@ -1,0 +1,301 @@
+[
+ {
+  "hasNextChunk": false,
+  "user": {
+   "mediaListOptions": {
+    "scoreFormat": "POINT_100"
+   }
+  },
+  "lists": [
+   {
+    "entries": [
+     {
+      "id": 905114,
+      "status": "COMPLETED",
+      "score": 95,
+      "updatedAt": 1700000000,
+      "completedAt": {
+       "year": 2021,
+       "month": 5,
+       "day": 2
+      },
+      "media": {
+       "id": 5114,
+       "idMal": 5114,
+       "type": "ANIME",
+       "format": "TV",
+       "seasonYear": 2009,
+       "startDate": {
+        "year": 2009
+       },
+       "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+       ],
+       "synonyms": [],
+       "title": {
+        "romaji": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+        "english": "Fullmetal Alchemist: Brotherhood",
+        "native": null
+       }
+      }
+     },
+     {
+      "id": 900001,
+      "status": "COMPLETED",
+      "score": 88,
+      "updatedAt": 1690000000,
+      "completedAt": {
+       "year": 2020,
+       "month": null,
+       "day": null
+      },
+      "media": {
+       "id": 1,
+       "idMal": 1,
+       "type": "ANIME",
+       "format": "TV",
+       "seasonYear": 1998,
+       "startDate": {
+        "year": 1998
+       },
+       "genres": [
+        "Action",
+        "Sci-Fi"
+       ],
+       "synonyms": [],
+       "title": {
+        "romaji": "Cowboy Bebop",
+        "english": "Cowboy Bebop",
+        "native": null
+       }
+      }
+     },
+     {
+      "id": 900199,
+      "status": "COMPLETED",
+      "score": 92,
+      "updatedAt": 1700000000,
+      "completedAt": {
+       "year": 2019,
+       "month": 1,
+       "day": 12
+      },
+      "media": {
+       "id": 199,
+       "idMal": 199,
+       "type": "ANIME",
+       "format": "MOVIE",
+       "seasonYear": 2001,
+       "startDate": {
+        "year": 2001
+       },
+       "genres": [
+        "Adventure",
+        "Fantasy"
+       ],
+       "synonyms": [],
+       "title": {
+        "romaji": "Sen to Chihiro no Kamikakushi",
+        "english": "Spirited Away",
+        "native": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "entries": [
+     {
+      "id": 909253,
+      "status": "REPEATING",
+      "score": 90,
+      "updatedAt": 1700000000,
+      "completedAt": {
+       "year": 2018,
+       "month": 8,
+       "day": 8
+      },
+      "media": {
+       "id": 9253,
+       "idMal": 9253,
+       "type": "ANIME",
+       "format": "TV",
+       "seasonYear": 2011,
+       "startDate": {
+        "year": 2011
+       },
+       "genres": [
+        "Drama",
+        "Sci-Fi",
+        "Thriller"
+       ],
+       "synonyms": [],
+       "title": {
+        "romaji": "Steins;Gate",
+        "english": "Steins;Gate",
+        "native": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "entries": [
+     {
+      "id": 916498,
+      "status": "CURRENT",
+      "score": 0,
+      "updatedAt": 1700000000,
+      "completedAt": {
+       "year": null,
+       "month": null,
+       "day": null
+      },
+      "media": {
+       "id": 16498,
+       "idMal": 16498,
+       "type": "ANIME",
+       "format": "TV",
+       "seasonYear": 2013,
+       "startDate": {
+        "year": 2013
+       },
+       "genres": [
+        "Action",
+        "Drama"
+       ],
+       "synonyms": [],
+       "title": {
+        "romaji": "Shingeki no Kyojin",
+        "english": "Attack on Titan",
+        "native": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "entries": [
+     {
+      "id": 1054587,
+      "status": "PLANNING",
+      "score": 0,
+      "updatedAt": 1700000000,
+      "completedAt": {
+       "year": null,
+       "month": null,
+       "day": null
+      },
+      "media": {
+       "id": 154587,
+       "idMal": 52991,
+       "type": "ANIME",
+       "format": "TV",
+       "seasonYear": 2023,
+       "startDate": {
+        "year": 2023
+       },
+       "genres": [
+        "Adventure",
+        "Drama",
+        "Fantasy"
+       ],
+       "synonyms": [],
+       "title": {
+        "romaji": "Sousou no Frieren",
+        "english": "Frieren: Beyond Journey’s End",
+        "native": null
+       }
+      }
+     }
+    ]
+   },
+   {
+    "entries": [
+     {
+      "id": 905114,
+      "status": "COMPLETED",
+      "score": 95,
+      "updatedAt": 1700000000,
+      "completedAt": {
+       "year": 2021,
+       "month": 5,
+       "day": 2
+      },
+      "media": {
+       "id": 5114,
+       "idMal": 5114,
+       "type": "ANIME",
+       "format": "TV",
+       "seasonYear": 2009,
+       "startDate": {
+        "year": 2009
+       },
+       "genres": [
+        "Action",
+        "Adventure",
+        "Drama",
+        "Fantasy"
+       ],
+       "synonyms": [],
+       "title": {
+        "romaji": "Hagane no Renkinjutsushi: FULLMETAL ALCHEMIST",
+        "english": "Fullmetal Alchemist: Brotherhood",
+        "native": null
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "hasNextChunk": false,
+  "user": {
+   "mediaListOptions": {
+    "scoreFormat": "POINT_100"
+   }
+  },
+  "lists": [
+   {
+    "entries": [
+     {
+      "id": 930002,
+      "status": "CURRENT",
+      "score": 97,
+      "updatedAt": 1700000000,
+      "completedAt": {
+       "year": null,
+       "month": null,
+       "day": null
+      },
+      "media": {
+       "id": 30002,
+       "idMal": 2,
+       "type": "MANGA",
+       "format": "MANGA",
+       "seasonYear": null,
+       "startDate": {
+        "year": 1989
+       },
+       "genres": [
+        "Action",
+        "Drama",
+        "Horror"
+       ],
+       "synonyms": [],
+       "title": {
+        "romaji": "Berserk",
+        "english": "Berserk",
+        "native": null
+       }
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

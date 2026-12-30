@@ -1,0 +1,363 @@
+{
+ "ratedMovies": [
+  {
+   "rated_at": "2024-03-02T21:00:00.000Z",
+   "rating": 9,
+   "type": "movie",
+   "movie": {
+    "title": "Arrival",
+    "year": 2016,
+    "ids": {
+     "trakt": 210803,
+     "slug": "arrival",
+     "imdb": "tt2543164",
+     "tmdb": 329865
+    },
+    "genres": [
+     "science-fiction",
+     "drama"
+    ]
+   }
+  },
+  {
+   "rated_at": "2022-06-01T21:00:00.000Z",
+   "rating": 10,
+   "type": "movie",
+   "movie": {
+    "title": "Spirited Away",
+    "year": 2001,
+    "ids": {
+     "trakt": 85,
+     "slug": "spirited-away",
+     "imdb": "tt0245429",
+     "tmdb": 129
+    },
+    "genres": [
+     "animation",
+     "anime",
+     "fantasy"
+    ]
+   }
+  }
+ ],
+ "ratedShows": [
+  {
+   "rated_at": "2024-02-01T21:00:00.000Z",
+   "rating": 10,
+   "type": "show",
+   "show": {
+    "title": "Sample Show Finished",
+    "year": 2008,
+    "ids": {
+     "trakt": 1388,
+     "slug": "sample-show-finished",
+     "imdb": "tt0000001",
+     "tmdb": 1396,
+     "tvdb": 1
+    },
+    "aired_episodes": 3,
+    "genres": [
+     "drama",
+     "crime"
+    ]
+   }
+  }
+ ],
+ "ratedSeasons": [
+  {
+   "rated_at": "2023-01-01T21:00:00.000Z",
+   "rating": 9,
+   "type": "season",
+   "season": {
+    "number": 1,
+    "ids": {
+     "trakt": 51
+    }
+   },
+   "show": {
+    "title": "Sample Show Seasons Rated",
+    "year": 2019,
+    "ids": {
+     "trakt": 4444,
+     "slug": "sample-show-seasons-rated",
+     "imdb": "tt0000004",
+     "tmdb": 4444,
+     "tvdb": 4
+    },
+    "aired_episodes": 18,
+    "genres": [
+     "drama"
+    ]
+   }
+  },
+  {
+   "rated_at": "2023-02-01T21:00:00.000Z",
+   "rating": 8,
+   "type": "season",
+   "season": {
+    "number": 2,
+    "ids": {
+     "trakt": 52
+    }
+   },
+   "show": {
+    "title": "Sample Show Seasons Rated",
+    "year": 2019,
+    "ids": {
+     "trakt": 4444,
+     "slug": "sample-show-seasons-rated",
+     "imdb": "tt0000004",
+     "tmdb": 4444,
+     "tvdb": 4
+    },
+    "aired_episodes": 18,
+    "genres": [
+     "drama"
+    ]
+   }
+  }
+ ],
+ "watchedMovies": [
+  {
+   "plays": 2,
+   "last_watched_at": "2024-03-01T22:00:00.000Z",
+   "last_updated_at": "2024-03-01T22:00:00.000Z",
+   "movie": {
+    "title": "Arrival",
+    "year": 2016,
+    "ids": {
+     "trakt": 210803,
+     "slug": "arrival",
+     "imdb": "tt2543164",
+     "tmdb": 329865
+    },
+    "genres": [
+     "science-fiction",
+     "drama"
+    ]
+   }
+  }
+ ],
+ "watchedShows": [
+  {
+   "plays": 3,
+   "last_watched_at": "2024-01-02T20:00:00.000Z",
+   "last_updated_at": "2024-01-02T20:00:00.000Z",
+   "reset_at": null,
+   "show": {
+    "title": "Sample Show Finished",
+    "year": 2008,
+    "ids": {
+     "trakt": 1388,
+     "slug": "sample-show-finished",
+     "imdb": "tt0000001",
+     "tmdb": 1396,
+     "tvdb": 1
+    },
+    "aired_episodes": 3,
+    "genres": [
+     "drama",
+     "crime"
+    ]
+   },
+   "seasons": [
+    {
+     "number": 0,
+     "episodes": [
+      {
+       "number": 1,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      }
+     ]
+    },
+    {
+     "number": 1,
+     "episodes": [
+      {
+       "number": 1,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 2,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 3,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plays": 3,
+   "last_watched_at": "2024-05-05T20:00:00.000Z",
+   "last_updated_at": "2024-05-05T20:00:00.000Z",
+   "reset_at": null,
+   "show": {
+    "title": "Sample Show Half Seen",
+    "year": 2022,
+    "ids": {
+     "trakt": 2222,
+     "slug": "sample-show-half-seen",
+     "imdb": "tt0000002",
+     "tmdb": 85,
+     "tvdb": 2
+    },
+    "aired_episodes": 9,
+    "genres": [
+     "science-fiction",
+     "mystery"
+    ]
+   },
+   "seasons": [
+    {
+     "number": 0,
+     "episodes": [
+      {
+       "number": 1,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 2,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 3,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 4,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      }
+     ]
+    },
+    {
+     "number": 1,
+     "episodes": [
+      {
+       "number": 1,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 2,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 3,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 4,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 5,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 6,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "plays": 3,
+   "last_watched_at": "2021-05-05T20:00:00.000Z",
+   "last_updated_at": "2021-05-05T20:00:00.000Z",
+   "reset_at": null,
+   "show": {
+    "title": "Sample Show Dropped",
+    "year": 2010,
+    "ids": {
+     "trakt": 3333,
+     "slug": "sample-show-dropped",
+     "imdb": "tt0000003",
+     "tmdb": 3333,
+     "tvdb": 3
+    },
+    "aired_episodes": 20,
+    "genres": [
+     "comedy"
+    ]
+   },
+   "seasons": [
+    {
+     "number": 1,
+     "episodes": [
+      {
+       "number": 1,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      },
+      {
+       "number": 2,
+       "plays": 1,
+       "last_watched_at": "2024-01-02T20:00:00.000Z"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "watchlistMovies": [
+  {
+   "rank": 1,
+   "id": 1,
+   "listed_at": "2024-01-01T00:00:00.000Z",
+   "type": "movie",
+   "movie": {
+    "title": "Parasite",
+    "year": 2019,
+    "ids": {
+     "trakt": 300001,
+     "slug": "parasite",
+     "imdb": "tt6751668",
+     "tmdb": 496243
+    },
+    "genres": [
+     "thriller",
+     "drama"
+    ]
+   }
+  }
+ ],
+ "watchlistShows": [],
+ "droppedShows": [
+  {
+   "hidden_at": "2021-06-01T00:00:00.000Z",
+   "type": "show",
+   "show": {
+    "title": "Sample Show Dropped",
+    "year": 2010,
+    "ids": {
+     "trakt": 3333,
+     "slug": "sample-show-dropped",
+     "imdb": "tt0000003",
+     "tmdb": 3333,
+     "tvdb": 3
+    },
+    "aired_episodes": 20,
+    "genres": [
+     "comedy"
+    ]
+   }
+  }
+ ]
+}

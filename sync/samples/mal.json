@@ -1,0 +1,201 @@
+{
+ "anime": [
+  {
+   "node": {
+    "id": 5114,
+    "title": "Fullmetal Alchemist: Brotherhood",
+    "alternative_titles": {
+     "synonyms": [],
+     "en": "",
+     "ja": ""
+    },
+    "start_date": "2009-04-05",
+    "media_type": "tv",
+    "genres": [
+     {
+      "id": 1,
+      "name": "Action"
+     },
+     {
+      "id": 2,
+      "name": "Adventure"
+     }
+    ]
+   },
+   "list_status": {
+    "status": "completed",
+    "score": 8,
+    "updated_at": "2022-03-01T10:00:00+00:00",
+    "finish_date": "2021-05-02"
+   }
+  },
+  {
+   "node": {
+    "id": 1,
+    "title": "Cowboy Bebop",
+    "alternative_titles": {
+     "synonyms": [],
+     "en": "",
+     "ja": ""
+    },
+    "start_date": "1998-04-03",
+    "media_type": "tv",
+    "genres": [
+     {
+      "id": 1,
+      "name": "Action"
+     },
+     {
+      "id": 2,
+      "name": "Sci-Fi"
+     }
+    ]
+   },
+   "list_status": {
+    "status": "completed",
+    "score": 10,
+    "updated_at": "2023-11-20T10:00:00+00:00",
+    "finish_date": "2023-11-20"
+   }
+  },
+  {
+   "node": {
+    "id": 16498,
+    "title": "Shingeki no Kyojin",
+    "alternative_titles": {
+     "synonyms": [],
+     "en": "Attack on Titan",
+     "ja": ""
+    },
+    "start_date": "2013-04-07",
+    "media_type": "tv",
+    "genres": [
+     {
+      "id": 1,
+      "name": "Action"
+     },
+     {
+      "id": 2,
+      "name": "Drama"
+     }
+    ]
+   },
+   "list_status": {
+    "status": "watching",
+    "score": 9,
+    "updated_at": "2022-03-01T10:00:00+00:00"
+   }
+  },
+  {
+   "node": {
+    "id": 1535,
+    "title": "Death Note",
+    "alternative_titles": {
+     "synonyms": [],
+     "en": "",
+     "ja": ""
+    },
+    "start_date": "2006-10-04",
+    "media_type": "tv",
+    "genres": [
+     {
+      "id": 1,
+      "name": "Suspense"
+     }
+    ]
+   },
+   "list_status": {
+    "status": "dropped",
+    "score": 0,
+    "updated_at": "2022-03-01T10:00:00+00:00"
+   }
+  },
+  {
+   "node": {
+    "id": 30,
+    "title": "Neon Genesis Evangelion",
+    "alternative_titles": {
+     "synonyms": [],
+     "en": "",
+     "ja": ""
+    },
+    "start_date": "1995-10",
+    "media_type": "tv",
+    "genres": [
+     {
+      "id": 1,
+      "name": "Drama"
+     },
+     {
+      "id": 2,
+      "name": "Sci-Fi"
+     }
+    ]
+   },
+   "list_status": {
+    "status": "on_hold",
+    "score": 7,
+    "updated_at": "2022-03-01T10:00:00+00:00"
+   }
+  }
+ ],
+ "manga": [
+  {
+   "node": {
+    "id": 1,
+    "title": "Monster",
+    "alternative_titles": {
+     "synonyms": [],
+     "en": "",
+     "ja": ""
+    },
+    "start_date": "1994-12",
+    "media_type": "manga",
+    "genres": [
+     {
+      "id": 1,
+      "name": "Drama"
+     },
+     {
+      "id": 2,
+      "name": "Mystery"
+     }
+    ]
+   },
+   "list_status": {
+    "status": "completed",
+    "score": 9,
+    "updated_at": "2022-03-01T10:00:00+00:00",
+    "finish_date": "2020-02"
+   }
+  },
+  {
+   "node": {
+    "id": 2,
+    "title": "Berserk",
+    "alternative_titles": {
+     "synonyms": [],
+     "en": "",
+     "ja": ""
+    },
+    "start_date": "1989-08-25",
+    "media_type": "manga",
+    "genres": [
+     {
+      "id": 1,
+      "name": "Action"
+     },
+     {
+      "id": 2,
+      "name": "Horror"
+     }
+    ]
+   },
+   "list_status": {
+    "status": "reading",
+    "score": 10,
+    "updated_at": "2022-03-01T10:00:00+00:00"
+   }
+  }
+ ]
+}

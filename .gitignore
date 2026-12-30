@@ -1,0 +1,18 @@
+node_modules/
+__pycache__/
+.env
+.dev.vars
+.wrangler/
+app/build-titles/wd/
+# personal data: never commit your own exports or ratings
+my-data/
+uploads/
+*-ratings*.json
+trakt-export*.zip
+animelist_*
+mangalist_*
+backloggd-*.json
+backloggd-*.csv
+!importers/**/backloggd-template.csv
+trakt.json
+!sync/samples/*.json

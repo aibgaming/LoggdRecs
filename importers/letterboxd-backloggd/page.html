@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoggdRecs import</title>
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem}
+label{display:block;margin:1rem 0 .3rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin-top:1rem}td,th{text-align:left;padding:.35rem .6rem;border-bottom:1px solid #8884}
+button{font:inherit;padding:.5rem 1rem;margin-top:1rem}#error{color:#c33}.scroll{overflow-x:auto}
+</style></head><body>
+<h1>Import from Letterboxd and Backloggd</h1>
+<p>Your files are read in this browser and are not sent anywhere.</p>
+<label for="files">Letterboxd export (.zip), Backloggd spreadsheet (.csv) or saved Backloggd pages (.html)</label>
+<input id="files" type="file" multiple accept=".zip,.csv,.html,.htm">
+<label for="status">The games on the saved Backloggd pages are</label>
+<select id="status"><option value="completed">Played</option><option value="in_progress">Playing</option><option value="planned">Backlog or wishlist</option></select>
+<p id="error" role="alert"></p>
+<div id="result" hidden>
+<p id="summary" role="status"></p>
+<details id="notes"><summary></summary><ul></ul></details>
+<button id="save">Save for LoggdRecs</button>
+<div class="scroll"><table><thead><tr><th>Title</th><th>Year</th><th>Rating</th><th>Status</th><th>Date</th><th>From</th></tr></thead><tbody></tbody></table></div>
+<p id="more"></p></div>
+<script type="module">
+/*IMPORT*/
+const $ = (s) => document.querySelector(s);
+let data = null;
+async function run() {
+  const chosen = [...$('#files').files];
+  $('#error').textContent = ''; $('#result').hidden = true;
+  if (!chosen.length) return;
+  try {
+    const files = await Promise.all(chosen.map(async (f) => ({ name: f.name, bytes: new Uint8Array(await f.arrayBuffer()) })));
+    const out = await importFiles(files, { pageStatus: $('#status').value });
+    data = out.data;
+    const n = (m) => data.items.filter((i) => i.medium === m).length;
+    $('#summary').textContent = `${n('movie')} films and ${n('game')} games found, ${data.items.filter((i) => i.rating !== null).length} with a rating.`;
+    $('#notes').hidden = !out.warnings.length;
+    $('#notes summary').textContent = `${out.warnings.length} things to check`;
+    $('#notes ul').replaceChildren(...out.warnings.map((w) => Object.assign(document.createElement('li'), { textContent: w })));
+    $('tbody').replaceChildren(...data.items.slice(0, 200).map((i) => {
+      const tr = document.createElement('tr');
+      for (const v of [i.title, i.year ?? '', i.rating ?? 'Unrated', i.status.replace('_', ' '), i.date ?? '', i.source]) tr.insertCell().textContent = v;
+      return tr;
+    }));
+    $('#more').textContent = data.items.length > 200 ? `Showing the first 200 of ${data.items.length}. The saved file has all of them.` : '';
+    $('#result').hidden = false;
+  } catch (e) { $('#error').textContent = e.message; }
+}
+$('#files').onchange = run; $('#status').onchange = run;
+$('#save').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+  Object.assign(document.createElement('a'), { href: url, download: 'loggdrecs-letterboxd-backloggd.json' }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+</script></body></html>

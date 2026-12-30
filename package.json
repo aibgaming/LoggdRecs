@@ -1,0 +1,12 @@
+{
+  "name": "loggdrecs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Personal recommendations across movies, shows, anime, books and video games",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "npx --yes serve app",
+    "test": "node app/test.js && node --test importers/letterboxd-backloggd/test/*.test.js sync/*.test.js"
+  }
+}
