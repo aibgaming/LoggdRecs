@@ -7,5 +7,8 @@
   "assets": { "directory": "./app", "run_worker_first": ["/api/*"] },
   "d1_databases": [{ "binding": "DB", "database_name": "loggdrecs" }],
   // New accounts stop at this number. Existing ones keep working.
-  "vars": { "MAX_USERS": "20" }
+  "vars": { "MAX_USERS": "20" },
+  // Lets Cloudflare build a preview of each pull request. Kept empty on purpose: previews get no database and no
+  // sign-in, so they can never reach real people's ratings.
+  "previews": {}
 }
