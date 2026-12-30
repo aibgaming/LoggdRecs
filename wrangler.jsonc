@@ -1,7 +1,11 @@
 {
-  // Serves the app folder as a plain website. No server code yet.
+  // Serves the app folder as a website. Only /api/* runs code (sign-in and saved ratings), so page views cost nothing.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "loggdrecs",
+  "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./app" }
+  "assets": { "directory": "./app", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{ "binding": "DB", "database_name": "loggdrecs" }],
+  // New accounts stop at this number. Existing ones keep working.
+  "vars": { "MAX_USERS": "20" }
 }
