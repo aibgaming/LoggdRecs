@@ -6,7 +6,7 @@ Replace `https://loggdrecs.autri12.workers.dev` with your own address if you hos
 
 ## 1. Database
 
-In the Cloudflare dashboard open **Storage & databases > D1**, create a database named `loggdrecs`, and copy its **Database ID** into `wrangler.jsonc` as `"database_id"`. The ID is not a secret. The tables make themselves at the first sign-in.
+In the Cloudflare dashboard open **Storage & databases > D1**, create a database, and put its name and **Database ID** into `wrangler.jsonc` as `"database_name"` and `"database_id"`. The ID is not a secret. The tables make themselves at the first sign-in.
 
 ## 2. GitHub
 

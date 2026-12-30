@@ -5,7 +5,7 @@
   "main": "worker/index.mjs",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./app", "run_worker_first": ["/api/*"] },
-  "d1_databases": [{ "binding": "DB", "database_name": "loggdrecs" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "loggd-recs-db", "database_id": "027cf350-8c0c-4c14-a28c-b862aeaa0aba" }],
   // New accounts stop at this number. Existing ones keep working.
   "vars": { "MAX_USERS": "20" },
   // Lets Cloudflare build a preview of each pull request. Kept empty on purpose: previews get no database and no
