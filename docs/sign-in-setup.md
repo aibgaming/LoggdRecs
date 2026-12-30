@@ -29,11 +29,18 @@ Copy the client secret when it appears. It is shown once. Then open **Audience**
 
 ## 4. Secrets
 
-After this code is live, open the `loggdrecs` Worker in Cloudflare, then **Settings > Variables and Secrets**, and add these four. Choose type **Secret** for all of them, because plain text ones are wiped at the next deploy. Then press **Deploy**.
+After this code is live, open the `loggdrecs` Worker in Cloudflare, then **Settings > Runtime variables and secrets**, with **Production** selected. Add these four, then press **Deploy**. The name is the label below, typed exactly; what GitHub or Google gave you goes in the value.
 
-`GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+| Name | Type | Value |
+|---|---|---|
+| `GITHUB_CLIENT_ID` | Variable or Secret | Client ID from GitHub |
+| `GITHUB_CLIENT_SECRET` | Secret | Client secret from GitHub |
+| `GOOGLE_CLIENT_ID` | Variable or Secret | Client ID from Google, ending in `.apps.googleusercontent.com` |
+| `GOOGLE_CLIENT_SECRET` | Secret | Client secret from Google |
 
-Never put these in the repository or in a chat.
+Previews get none of these on purpose. If Cloudflare says variables cannot be added to a Worker with only static assets, reload the page after the code is live.
+
+Never put the secrets in the repository or in a chat.
 
 ## If a deploy fails on the database
 
