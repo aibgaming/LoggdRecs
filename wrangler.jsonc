@@ -1,0 +1,7 @@
+{
+  // Serves the app folder as a plain website. No server code yet.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "loggdrecs",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./app" }
+}
